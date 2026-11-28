@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T01:41:20.080Z",
+  "updatedAt": "2026-11-28T23:59:20.090Z",
   "activatedAt": "2026-08-22T00:00:00.000Z",
   "sources": [
     {
@@ -309,6 +309,16 @@
       "spotifyId": "6oW6mNEGo1udooRhsgmTlI",
       "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02d9fff12c347a93c5e2f7fade",
       "discoveredAt": "2026-11-28T01:40:35.189Z"
+    },
+    {
+      "artist": "Xerxes The Dark",
+      "title": "Of a Dead World",
+      "source": "IGLOO",
+      "url": "https://igloomag.com/reviews/xerxes-the-dark-of-a-dead-world",
+      "publishedAt": "2026-11-28T23:32:06.000Z",
+      "spotifyId": "3cAFIad0isJGnd4qfI8oFg",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02fc32b6439f56e1b83bf104b5",
+      "discoveredAt": "2026-11-28T23:59:20.090Z"
     }
   ]
 }
