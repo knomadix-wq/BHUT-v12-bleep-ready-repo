@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-27T19:04:32.138Z",
+  "updatedAt": "2026-11-30T00:42:04.124Z",
   "source": "https://boomkat.com/weekly-roundup/2026-11-21",
   "releases": [
     {
@@ -7,7 +7,15 @@
       "title": "Nothing Ever Was: Compiled By DJ Sundae",
       "section": "Records of the Week",
       "spotifyId": "2wvKBlaPuExq6t5rTCQKDA",
-      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e027f9c3455ef90105c153736bc",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e027f9c3455ef90105c153736bc",
+      "publishedAt": "2026-11-21T12:00:00.000Z"
+    },
+    {
+      "artist": "Liz Harris (Grouper)",
+      "title": "Music For Two Films About Water",
+      "section": "Records of the Week",
+      "spotifyId": "5Xb2nhMDtEA306yFpZ44Cj",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e024ca9e774a592c76e745d2cb7",
       "publishedAt": "2026-11-21T12:00:00.000Z"
     },
     {
