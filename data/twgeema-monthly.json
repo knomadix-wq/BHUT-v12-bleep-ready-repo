@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T15:09:34.044Z",
+  "updatedAt": "2026-12-02T15:19:14.998Z",
   "activatedAt": "2026-11-10T01:46:55.614Z",
   "period": "October 2026",
   "source": "https://www.twgeema.com/",
@@ -9,7 +9,7 @@
       "artist": "Apollo North",
       "title": "Static Split Distance",
       "spotifyId": "6DzQJVv2ltisrVXlFhxa78",
-      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0261d77b77680e890833f71228",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0261d77b77680e890833f71228",
       "source": "TWGEEMA #1",
       "publishedAt": "2026-11-10T01:46:55.614Z"
     },
@@ -63,7 +63,7 @@
       "artist": "Warrington-Runcorn New Town Development Plan",
       "title": "Industrial Growth",
       "spotifyId": "6kskOn2ZC1SJyWjSSfjedD",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02d4942eb9d0d755b508254d73",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02d4942eb9d0d755b508254d73",
       "source": "TWGEEMA #10",
       "publishedAt": "2026-11-14T01:46:55.614Z"
     }
