@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T23:59:20.090Z",
+  "updatedAt": "2026-12-02T15:12:36.512Z",
   "activatedAt": "2026-08-22T00:00:00.000Z",
   "sources": [
     {
@@ -319,6 +319,16 @@
       "spotifyId": "3cAFIad0isJGnd4qfI8oFg",
       "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02fc32b6439f56e1b83bf104b5",
       "discoveredAt": "2026-11-28T23:59:20.090Z"
+    },
+    {
+      "artist": "Lael Neale",
+      "title": "As Killers Do",
+      "source": "THE QUIETUS",
+      "url": "https://thequietus.com/quietus-reviews/lael-neale-as-killers-do-review/",
+      "publishedAt": "2026-12-02T06:00:00.000Z",
+      "spotifyId": "2CyNkI3Clt7bAqNvlN6Z6c",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e026b559de099ad5c718df236f0",
+      "discoveredAt": "2026-12-02T15:11:44.388Z"
     }
   ]
 }
