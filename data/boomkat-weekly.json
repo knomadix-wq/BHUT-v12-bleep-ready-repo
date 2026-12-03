@@ -1,38 +1,30 @@
 {
-  "updatedAt": "2026-12-02T15:17:43.501Z",
-  "source": "https://boomkat.com/weekly-roundup/2026-11-21",
+  "updatedAt": "2026-12-03T20:01:55.579Z",
+  "source": "https://boomkat.com/weekly-roundup/2026-11-28",
   "releases": [
     {
       "artist": "Various Artists",
-      "title": "Nothing Ever Was: Compiled By DJ Sundae",
+      "title": "Pipe Dreams",
       "section": "Records of the Week",
-      "spotifyId": "2wvKBlaPuExq6t5rTCQKDA",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e027f9c3455ef90105c153736bc",
-      "publishedAt": "2026-11-21T12:00:00.000Z"
+      "spotifyId": "4PPmEiq1DaBqlatoUgXm5T",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028f448bd127f5c92526444cb0",
+      "publishedAt": "2026-11-28T12:00:00.000Z"
     },
     {
-      "artist": "Alpine Sound",
-      "title": "Brethren",
+      "artist": "R. Mutt",
+      "title": "Konkret Dance 1986-89",
       "section": "Records of the Week",
-      "spotifyId": "38UTByh1kdCEc1blO1YnzP",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e025cc36945a52ff8db1ddbd63b",
-      "publishedAt": "2026-11-21T12:00:00.000Z"
+      "spotifyId": "5pQ2xRWxFFMoqM7SUp4DGi",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02061239d19c7e5a9b2bd5b9b4",
+      "publishedAt": "2026-11-28T12:00:00.000Z"
     },
     {
-      "artist": "Philip Jeck & Lol Sargent",
-      "title": "Vinyl Requiem",
+      "artist": "Al Wootton",
+      "title": "Movements For Four Dancers",
       "section": "Records of the Week",
-      "spotifyId": "43NEt8h8LGisSKLVPKLK3q",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02b689b4d57a60bb8ba10dd724",
-      "publishedAt": "2026-11-21T12:00:00.000Z"
-    },
-    {
-      "artist": "Tara Cunningham",
-      "title": "Warm Ground",
-      "section": "Records of the Week",
-      "spotifyId": "2hVrV4Wr9xa5l9HwGzMuIk",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02bd81f71b8228367cd80daff0",
-      "publishedAt": "2026-11-21T12:00:00.000Z"
+      "spotifyId": "5y4lbtNjrTLpXYc7hKy2Ji",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e025e8662fc69aed63368a1d9e7",
+      "publishedAt": "2026-11-28T12:00:00.000Z"
     }
   ]
 }
