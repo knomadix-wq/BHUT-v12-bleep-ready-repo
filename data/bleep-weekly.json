@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T18:07:23.968Z",
+  "updatedAt": "2026-12-07T00:35:05.444Z",
   "source": "https://bleep.com/newsletters/weekly-roundup-4th-december-2026",
   "releases": [
     {
@@ -7,15 +7,7 @@
       "title": "Cocoon",
       "section": "Featured Releases",
       "spotifyId": "5e4qLNXGIRlTGok8XxriTC",
-      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02f9f780a9c4c69d657b187f56",
-      "publishedAt": "2026-12-04T12:00:00.000Z"
-    },
-    {
-      "artist": "MG X CD + JL =, Martin Gore, Cliff Damavandi",
-      "title": "Cross Whisper (ANNA + Vera Grace Remixes)",
-      "section": "Featured Releases",
-      "spotifyId": "3AxuMf1WT9MieuEzVRPQhJ",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02ae83a8714a6d488376cf2d1f",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02f9f780a9c4c69d657b187f56",
       "publishedAt": "2026-12-04T12:00:00.000Z"
     },
     {
@@ -31,15 +23,15 @@
       "title": "Disco Club",
       "section": "Featured Releases",
       "spotifyId": "2DIBYHuw0e9ur9JSCdjcXW",
-      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0260d951abc0af12bfe4035757",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0260d951abc0af12bfe4035757",
       "publishedAt": "2026-12-04T12:00:00.000Z"
     },
     {
       "artist": "Burial",
       "title": "Shy Occult / Laters",
       "section": "Featured Releases",
-      "spotifyId": "6heBjfn8EwNa2yLyeBIikC",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e024f9df4e52e408e6cc612cde5",
+      "spotifyId": "7DYCyQSSJxT344qPKLLoiN",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02cf0c5316cd6b09b4b270a308",
       "publishedAt": "2026-12-04T12:00:00.000Z"
     }
   ]
