@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T06:16:12.672Z",
+  "updatedAt": "2026-12-09T03:47:10.965Z",
   "activatedAt": "2026-11-10T01:46:55.614Z",
   "period": "October 2026",
   "source": "https://www.twgeema.com/",
@@ -9,7 +9,7 @@
       "artist": "Apollo North",
       "title": "Static Split Distance",
       "spotifyId": "6DzQJVv2ltisrVXlFhxa78",
-      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0261d77b77680e890833f71228",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0261d77b77680e890833f71228",
       "source": "TWGEEMA #1",
       "publishedAt": "2026-11-10T01:46:55.614Z"
     },
@@ -18,7 +18,7 @@
       "artist": "The Black Dog",
       "title": "Live At Dekmantel 2026",
       "spotifyId": "2UgeHQwUeCY8ywFicXuato",
-      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e020a3766727a55ae813e1533d4",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e020a3766727a55ae813e1533d4",
       "source": "TWGEEMA #4",
       "publishedAt": "2026-11-11T01:46:55.614Z"
     },
@@ -36,7 +36,7 @@
       "artist": "Cujo",
       "title": "Paranova",
       "spotifyId": "3zilwyGAcvu16iUTKY7TVZ",
-      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02f5c3363cffe1a4daa1c248f4",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02f5c3363cffe1a4daa1c248f4",
       "source": "TWGEEMA #6",
       "publishedAt": "2026-11-12T01:46:55.614Z"
     },
@@ -45,7 +45,7 @@
       "artist": "Clark",
       "title": "Steep Stims II",
       "spotifyId": "067da27Ybeqaw6BlLcHwJv",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e029ea993e7b567cfb582c9d1cd",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029ea993e7b567cfb582c9d1cd",
       "source": "TWGEEMA #8",
       "publishedAt": "2026-11-13T01:46:55.614Z"
     },
