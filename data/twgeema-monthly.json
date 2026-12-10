@@ -1,71 +1,26 @@
 {
-  "updatedAt": "2026-12-09T03:55:31.874Z",
-  "activatedAt": "2026-11-10T01:46:55.614Z",
-  "period": "October 2026",
+  "updatedAt": "2026-12-10T07:54:06.795Z",
+  "activatedAt": "2026-12-10T07:54:06.794Z",
+  "period": "November 2026",
   "source": "https://www.twgeema.com/",
   "releases": [
     {
-      "rank": 1,
-      "artist": "Apollo North",
-      "title": "Static Split Distance",
-      "spotifyId": "6DzQJVv2ltisrVXlFhxa78",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0261d77b77680e890833f71228",
-      "source": "TWGEEMA #1",
-      "publishedAt": "2026-11-10T01:46:55.614Z"
+      "rank": 3,
+      "artist": "The Black Dog",
+      "title": "In The North",
+      "spotifyId": "6R4hMGoEtHcTIPiY4gfb83",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026d72d8e9dc893a5f492b5ee4",
+      "source": "TWGEEMA #3",
+      "publishedAt": "2026-12-11T07:54:06.794Z"
     },
     {
       "rank": 4,
-      "artist": "The Black Dog",
-      "title": "Live At Dekmantel 2026",
-      "spotifyId": "2UgeHQwUeCY8ywFicXuato",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e020a3766727a55ae813e1533d4",
+      "artist": "Renegade Soundwave",
+      "title": "Renegade Soundwave Rewired Vol. 1",
+      "spotifyId": "1tPkjomwl3amA8r9qyodMx",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0296698e07a587133a14a6c4b6",
       "source": "TWGEEMA #4",
-      "publishedAt": "2026-11-11T01:46:55.614Z"
-    },
-    {
-      "rank": 5,
-      "artist": "Man As Island",
-      "title": "AN",
-      "spotifyId": "00BYlXziRpYqYWdsV1QG93",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02f7fde6ded4840049d674ef0b",
-      "source": "TWGEEMA #5",
-      "publishedAt": "2026-11-12T01:46:55.614Z"
-    },
-    {
-      "rank": 6,
-      "artist": "Cujo",
-      "title": "Paranova",
-      "spotifyId": "3zilwyGAcvu16iUTKY7TVZ",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02f5c3363cffe1a4daa1c248f4",
-      "source": "TWGEEMA #6",
-      "publishedAt": "2026-11-12T01:46:55.614Z"
-    },
-    {
-      "rank": 8,
-      "artist": "Clark",
-      "title": "Steep Stims II",
-      "spotifyId": "067da27Ybeqaw6BlLcHwJv",
-      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029ea993e7b567cfb582c9d1cd",
-      "source": "TWGEEMA #8",
-      "publishedAt": "2026-11-13T01:46:55.614Z"
-    },
-    {
-      "rank": 9,
-      "artist": "The Avalanches",
-      "title": "No Bad Memories",
-      "spotifyId": "3De7Ues320SIjGCaz5b6fX",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e024d100df0be7285a2f1176c7a",
-      "source": "TWGEEMA #9",
-      "publishedAt": "2026-11-14T01:46:55.614Z"
-    },
-    {
-      "rank": 10,
-      "artist": "Warrington-Runcorn New Town Development Plan",
-      "title": "Industrial Growth",
-      "spotifyId": "6kskOn2ZC1SJyWjSSfjedD",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02d4942eb9d0d755b508254d73",
-      "source": "TWGEEMA #10",
-      "publishedAt": "2026-11-14T01:46:55.614Z"
+      "publishedAt": "2026-12-11T07:54:06.794Z"
     }
   ]
 }
