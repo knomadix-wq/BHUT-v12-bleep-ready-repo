@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T15:12:36.512Z",
+  "updatedAt": "2026-12-10T07:56:15.759Z",
   "activatedAt": "2026-08-22T00:00:00.000Z",
   "sources": [
     {
@@ -329,6 +329,16 @@
       "spotifyId": "2CyNkI3Clt7bAqNvlN6Z6c",
       "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e026b559de099ad5c718df236f0",
       "discoveredAt": "2026-12-02T15:11:44.388Z"
+    },
+    {
+      "artist": "Power Chords",
+      "title": "Power Chords",
+      "source": "THE QUIETUS",
+      "url": "https://thequietus.com/quietus-reviews/power-chords-power-chords-review/",
+      "publishedAt": "2026-12-10T06:00:00.000Z",
+      "spotifyId": "4LMn2i7dh7a2PWRHk1H8jX",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e020ebc5d859b6075cdfe9717e0",
+      "discoveredAt": "2026-12-10T07:55:16.422Z"
     }
   ]
 }
