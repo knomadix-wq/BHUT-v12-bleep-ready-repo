@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T07:54:06.795Z",
+  "updatedAt": "2026-12-11T09:26:24.116Z",
   "activatedAt": "2026-12-10T07:54:06.794Z",
   "period": "November 2026",
   "source": "https://www.twgeema.com/",
@@ -9,7 +9,7 @@
       "artist": "The Black Dog",
       "title": "In The North",
       "spotifyId": "6R4hMGoEtHcTIPiY4gfb83",
-      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026d72d8e9dc893a5f492b5ee4",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e026d72d8e9dc893a5f492b5ee4",
       "source": "TWGEEMA #3",
       "publishedAt": "2026-12-11T07:54:06.794Z"
     },
@@ -21,6 +21,24 @@
       "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0296698e07a587133a14a6c4b6",
       "source": "TWGEEMA #4",
       "publishedAt": "2026-12-11T07:54:06.794Z"
+    },
+    {
+      "rank": 5,
+      "artist": "Donato Dozzy",
+      "title": "Astro",
+      "spotifyId": "1BlClm9jah5Vzf5OlOa47q",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02ac96ab0da9fcee7fb5fda3e8",
+      "source": "TWGEEMA #5",
+      "publishedAt": "2026-12-12T07:54:06.794Z"
+    },
+    {
+      "rank": 9,
+      "artist": "F~M",
+      "title": "Jena",
+      "spotifyId": "4N9i6xo65XV7zntRAQrtrg",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e028cc76b1748fb13d8d03b1e63",
+      "source": "TWGEEMA #9",
+      "publishedAt": "2026-12-14T07:54:06.794Z"
     }
   ]
 }

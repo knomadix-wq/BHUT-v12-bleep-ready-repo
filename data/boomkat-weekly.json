@@ -1,54 +1,46 @@
 {
-  "updatedAt": "2026-12-10T07:52:41.404Z",
-  "source": "https://boomkat.com/weekly-roundup/2026-11-28",
+  "updatedAt": "2026-12-11T09:25:03.442Z",
+  "source": "https://boomkat.com/weekly-roundup/2026-12-05",
   "releases": [
     {
-      "artist": "Burial",
-      "title": "Shy Occult / Laters",
+      "artist": "Azzi On The Beat",
+      "title": "Mara Gram",
       "section": "Records of the Week",
-      "spotifyId": "6heBjfn8EwNa2yLyeBIikC",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e024f9df4e52e408e6cc612cde5",
-      "publishedAt": "2026-11-28T12:00:00.000Z"
+      "spotifyId": "287NdSFCMx4al8xJaLDWWo",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02530393ad09c5f7bba379fb79",
+      "publishedAt": "2026-12-05T12:00:00.000Z"
     },
     {
-      "artist": "Various Artists",
-      "title": "Pipe Dreams",
+      "artist": "Valentina Magaletti",
+      "title": "RESPIRIA!",
       "section": "Records of the Week",
-      "spotifyId": "4PPmEiq1DaBqlatoUgXm5T",
-      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e028f448bd127f5c92526444cb0",
-      "publishedAt": "2026-11-28T12:00:00.000Z"
+      "spotifyId": "26NQiBe2TSQEu41BYvhbu6",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e029ad1e51478aebc573f1f7919",
+      "publishedAt": "2026-12-05T12:00:00.000Z"
     },
     {
-      "artist": "R. Mutt",
-      "title": "Konkret Dance 1986-89",
+      "artist": "Ron Trent",
+      "title": "Primitive Arts",
       "section": "Records of the Week",
-      "spotifyId": "5pQ2xRWxFFMoqM7SUp4DGi",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02061239d19c7e5a9b2bd5b9b4",
-      "publishedAt": "2026-11-28T12:00:00.000Z"
+      "spotifyId": "15sHxOZhSMHaTwhJhmNY2K",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02f3474fd32fdeaa7e89626d05",
+      "publishedAt": "2026-12-05T12:00:00.000Z"
     },
     {
-      "artist": "Premasters",
-      "title": "Premasters",
+      "artist": "Erykah Badu & The Alchemist",
+      "title": "Before The World Blows",
       "section": "Records of the Week",
-      "spotifyId": "1ILmCUYNAmF01uR8tHC6KT",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e025198b6fcb1b74d81a379b8d3",
-      "publishedAt": "2026-11-28T12:00:00.000Z"
+      "spotifyId": "6eKe5wqXAHA1LLnIwGuaSI",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0209f94e5a4dce3beb3c27c4f1",
+      "publishedAt": "2026-12-05T12:00:00.000Z"
     },
     {
-      "artist": "Al Wootton",
-      "title": "Movements For Four Dancers",
+      "artist": "Musica Mosaica",
+      "title": "Clock In, Clock Out",
       "section": "Records of the Week",
-      "spotifyId": "5y4lbtNjrTLpXYc7hKy2Ji",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e025e8662fc69aed63368a1d9e7",
-      "publishedAt": "2026-11-28T12:00:00.000Z"
-    },
-    {
-      "artist": "Timbila Ta Venâncio",
-      "title": "Ecos do Legado: Chopi Timbila Music from Southern Mozambique",
-      "section": "Records of the Week",
-      "spotifyId": "6cMmWb8DXiCCdElnib1K8V",
-      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02a37bf89da7976bb810b9724f",
-      "publishedAt": "2026-11-28T12:00:00.000Z"
+      "spotifyId": "1JHG7ZTbjuGSGDlNX2Cko1",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0266a04031d0786a4aa3b7b73d",
+      "publishedAt": "2026-12-05T12:00:00.000Z"
     }
   ]
 }

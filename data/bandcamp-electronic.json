@@ -1,12 +1,19 @@
 {
-  "updatedAt": "2026-12-10T07:53:30.615Z",
+  "updatedAt": "2026-12-11T09:25:43.447Z",
   "source": "https://daily.bandcamp.com/best-electronic/the-best-electronic-music-on-bandcamp-november-2026",
   "releases": [
+    {
+      "artist": "Howie Lee",
+      "title": "Sun, Dew, Gold Arise (Part 1)",
+      "spotifyId": "7hgrEAryzbb7BjbPkLP1wF",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e026fd07870f6cf714ca777a794",
+      "publishedAt": "2026-11-25T13:50:42.000Z"
+    },
     {
       "artist": "NikNak",
       "title": "Azul",
       "spotifyId": "36Qac4aAWR1NbOxeuq44ei",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e029942dd3f3359bac4928d8",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e029942dd3f3359bac4928d8",
       "publishedAt": "2026-11-25T13:50:42.000Z"
     },
     {
@@ -20,7 +27,7 @@
       "artist": "tubercule electronique",
       "title": "Arrows",
       "spotifyId": "2lFqVhQ4VL8AHilRHG0qCK",
-      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e020c74c2ecea4c40cf670a7743",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e020c74c2ecea4c40cf670a7743",
       "publishedAt": "2026-11-25T13:50:42.000Z"
     },
     {
@@ -41,7 +48,7 @@
       "artist": "Active Systems",
       "title": "The Blue",
       "spotifyId": "06yKRg2VWzgDXEBNmgSFdO",
-      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0207b71b65f0d68ab4db0c4cd3",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0207b71b65f0d68ab4db0c4cd3",
       "publishedAt": "2026-11-25T13:50:42.000Z"
     }
   ]
