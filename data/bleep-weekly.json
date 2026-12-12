@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T09:24:39.585Z",
+  "updatedAt": "2026-12-12T09:53:47.238Z",
   "source": "https://bleep.com/newsletters/weekly-roundup-11th-december-2026",
   "releases": [
     {
@@ -7,7 +7,7 @@
       "title": "Before The World Blows",
       "section": "Release of the Week",
       "spotifyId": "6eKe5wqXAHA1LLnIwGuaSI",
-      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0209f94e5a4dce3beb3c27c4f1",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0209f94e5a4dce3beb3c27c4f1",
       "publishedAt": "2026-12-11T12:00:00.000Z"
     },
     {
@@ -19,7 +19,7 @@
       "publishedAt": "2026-12-11T12:00:00.000Z"
     },
     {
-      "artist": "supersilent",
+      "artist": "Supersilent",
       "title": "15",
       "section": "Featured Releases",
       "spotifyId": "4u3HHGqOUPaS1JfDrLht6m",
@@ -47,7 +47,7 @@
       "title": "Long Stories",
       "section": "Featured Releases",
       "spotifyId": "0X9PhyGtg7jJ6Ry4uOfkFa",
-      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e023c426ebb7fc82609beffd39f",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e023c426ebb7fc82609beffd39f",
       "publishedAt": "2026-12-11T12:00:00.000Z"
     },
     {
@@ -55,7 +55,7 @@
       "title": "Ringer LP",
       "section": "Featured Releases",
       "spotifyId": "0v1lxTxsUvONYVB0ZMer4m",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02527d4443afb68507e1f40d36",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02527d4443afb68507e1f40d36",
       "publishedAt": "2026-12-11T12:00:00.000Z"
     }
   ]
