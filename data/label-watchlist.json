@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T07:56:15.759Z",
+  "updatedAt": "2026-12-17T00:37:41.186Z",
   "activatedAt": "2026-08-22T00:00:00.000Z",
   "sources": [
     {
@@ -339,6 +339,26 @@
       "spotifyId": "4LMn2i7dh7a2PWRHk1H8jX",
       "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e020ebc5d859b6075cdfe9717e0",
       "discoveredAt": "2026-12-10T07:55:16.422Z"
+    },
+    {
+      "artist": "V/A",
+      "title": "NISHIKI vol.2",
+      "source": "IGLOO",
+      "url": "https://igloomag.com/reviews/nishiki-v2-hasshiki",
+      "publishedAt": "2026-12-17T00:09:27.000Z",
+      "spotifyId": "5qsBaxgyGef3UgW3Jot4SS",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02cb4b00a89c3b9db535305c1d",
+      "discoveredAt": "2026-12-17T00:36:42.634Z"
+    },
+    {
+      "artist": "Abstract Concrete",
+      "title": "Guilty Buildings",
+      "source": "THE QUIETUS",
+      "url": "https://thequietus.com/quietus-reviews/abstract-concrete-guilty-buildings-review/",
+      "publishedAt": "2026-12-09T06:00:00.000Z",
+      "spotifyId": "1GSFQJMlytuJXOKTQpiGNg",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02f4508a75a0c27daf4fe48a58",
+      "discoveredAt": "2026-12-17T00:37:41.186Z"
     }
   ]
 }
