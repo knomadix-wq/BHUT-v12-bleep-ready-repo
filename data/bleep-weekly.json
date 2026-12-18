@@ -1,62 +1,62 @@
 {
-  "updatedAt": "2026-12-17T22:25:02.972Z",
-  "source": "https://bleep.com/newsletters/weekly-roundup-11th-december-2026",
+  "updatedAt": "2026-12-18T15:50:22.905Z",
+  "source": "https://bleep.com/newsletters/weekly-roundup-18th-december-2026",
   "releases": [
     {
-      "artist": "Erykah Badu & The Alchemist",
-      "title": "Before The World Blows",
-      "section": "Release of the Week",
-      "spotifyId": "6eKe5wqXAHA1LLnIwGuaSI",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0209f94e5a4dce3beb3c27c4f1",
-      "publishedAt": "2026-12-11T12:00:00.000Z"
-    },
-    {
-      "artist": "serpentwithfeet",
-      "title": "sentinel",
+      "artist": "The Black Dog",
+      "title": "In The North",
       "section": "Featured Releases",
-      "spotifyId": "0OuGrDXwswecpwiIIZjlfg",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02cac22fbfecdd2845843545f7",
-      "publishedAt": "2026-12-11T12:00:00.000Z"
-    },
-    {
-      "artist": "Supersilent",
-      "title": "15",
-      "section": "Featured Releases",
-      "spotifyId": "4u3HHGqOUPaS1JfDrLht6m",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e021a32062d5bd6b19f73a3fbb9",
-      "publishedAt": "2026-12-11T12:00:00.000Z"
-    },
-    {
-      "artist": "DJ Shadow",
-      "title": "Preemptive Strike",
-      "section": "Featured Releases",
-      "spotifyId": "0tE70YWZ0bNSEgOYl945l9",
-      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02910ea1e85acba19da4f7845c",
-      "publishedAt": "2026-12-11T12:00:00.000Z"
-    },
-    {
-      "artist": "Exquisite Corpse",
-      "title": "Dream Night Dance Music",
-      "section": "Featured Releases",
-      "spotifyId": "5x8rKqMSQ21wXfCPMmFYOa",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02042bc1535acbe372eaaf6c04",
-      "publishedAt": "2026-12-11T12:00:00.000Z"
+      "spotifyId": "6R4hMGoEtHcTIPiY4gfb83",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026d72d8e9dc893a5f492b5ee4",
+      "publishedAt": "2026-12-18T12:00:00.000Z"
     },
     {
       "artist": "Amon Tobin",
-      "title": "Long Stories",
+      "title": "Chaos Theory",
       "section": "Featured Releases",
-      "spotifyId": "0X9PhyGtg7jJ6Ry4uOfkFa",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e023c426ebb7fc82609beffd39f",
-      "publishedAt": "2026-12-11T12:00:00.000Z"
+      "spotifyId": "5EzESEPcpiY9chsUjWydw5",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02bffd5be8439e464a0ee0932f",
+      "publishedAt": "2026-12-18T12:00:00.000Z"
     },
     {
-      "artist": "Four Tet",
-      "title": "Ringer LP",
+      "artist": "Hiroshi Yoshimura",
+      "title": "Quiet Forest",
       "section": "Featured Releases",
-      "spotifyId": "0v1lxTxsUvONYVB0ZMer4m",
-      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02527d4443afb68507e1f40d36",
-      "publishedAt": "2026-12-11T12:00:00.000Z"
+      "spotifyId": "5OpHyVdmQEY9n7vGlUTYUX",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02b9d0d885187cf705bdf6ebe9",
+      "publishedAt": "2026-12-18T12:00:00.000Z"
+    },
+    {
+      "artist": "Various Artists",
+      "title": "Pop Ambient 2027",
+      "section": "Featured Releases",
+      "spotifyId": "7xhw2PjsNlCRm9UWrJpu0x",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0264cfe38a996b1bf535f339b5",
+      "publishedAt": "2026-12-18T12:00:00.000Z"
+    },
+    {
+      "artist": "ABRA",
+      "title": "PRINCESS",
+      "section": "Featured Releases",
+      "spotifyId": "7n7QlAD8PJQswHuWW8Xdm8",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02445210241a384e02742ad71e",
+      "publishedAt": "2026-12-18T12:00:00.000Z"
+    },
+    {
+      "artist": "DJ Screw",
+      "title": "Originals: Volume 1",
+      "section": "Featured Releases",
+      "spotifyId": "2qTdtkm743UiFIIQKbJdii",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e027876aed858c5c471e1e0785d",
+      "publishedAt": "2026-12-18T12:00:00.000Z"
+    },
+    {
+      "artist": "John Maus",
+      "title": "Mausoleum 1",
+      "section": "Featured Albums",
+      "spotifyId": "37kiNDxEg1zzJRuIUYf8M7",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e026793ddd61164e0975b19250b",
+      "publishedAt": "2026-12-18T12:00:00.000Z"
     }
   ]
 }
