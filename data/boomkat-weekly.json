@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T23:09:26.661Z",
+  "updatedAt": "2026-12-22T23:31:00.987Z",
   "source": "https://boomkat.com/weekly-roundup/2026-12-12",
   "releases": [
     {
@@ -15,7 +15,7 @@
       "title": "belongs",
       "section": "Records of the Week",
       "spotifyId": "3NSTGi8Sv3KqixiU7lKrbx",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02bca4fcb3cb5cbf11759dc701",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02bca4fcb3cb5cbf11759dc701",
       "publishedAt": "2026-12-12T12:00:00.000Z"
     },
     {
@@ -40,6 +40,14 @@
       "section": "Records of the Week",
       "spotifyId": "6ZmIx15nnYBTLvyG1LaTaA",
       "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e020ac758cdc1bee94e54c7bf39",
+      "publishedAt": "2026-12-12T12:00:00.000Z"
+    },
+    {
+      "artist": "Hiroshi Yoshimura",
+      "title": "Quiet Forest (30th Anniversary Reissue)",
+      "section": "Records of the Week",
+      "spotifyId": "5OpHyVdmQEY9n7vGlUTYUX",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02b9d0d885187cf705bdf6ebe9",
       "publishedAt": "2026-12-12T12:00:00.000Z"
     }
   ]
