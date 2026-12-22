@@ -48,7 +48,9 @@ try {
   const cataloguePage = await context.newPage();
   const candidates = [];
   for (const label of labels) {
-    await cataloguePage.goto(label.url, { waitUntil: "domcontentloaded", timeout: 90_000 });
+    try {
+    const response = await cataloguePage.goto(label.url, { waitUntil: "domcontentloaded", timeout: 18_000 });
+    if (!response?.ok()) throw new Error("HTTP " + response?.status());
     const releases = await cataloguePage.locator(".music-grid-item").evaluateAll((items) =>
       items.slice(0, 8).map((item) => ({
         title: item.querySelector(".title")?.textContent?.trim() || "",
@@ -56,10 +58,13 @@ try {
         url: item.querySelector('a[href*="/album/"]')?.href || "",
       })).filter((item) => item.title && item.artist && item.url),
     );
-    const firstKnown = releases.findIndex((release) => knownUrls.has(release.url));
-    const unseen = firstKnown < 0 ? releases : releases.slice(0, firstKnown);
-    candidates.push(...unseen.slice(0, 1)
+    if (!releases.length) throw new Error("No album cards with artist and title");
+    const unseen = releases.filter(release => !knownUrls.has(release.url));
+    candidates.push(...unseen.slice(0, 3)
       .map((release) => ({ ...release, source: label.name })));
+    } catch (error) {
+      console.warn("::warning title=Label catalogue unavailable::" + label.name + ": " + error.message.split("\n")[0]);
+    }
   }
 
   const unique = [...new Map(candidates.map((release) => [
@@ -67,7 +72,15 @@ try {
   ])).values()];
   const spotifyPage = await context.newPage();
   const resolved = [];
-  for (const release of unique) {
+  // Give every label one attempt before spending time on second/third choices.
+  const bySource = new Map(labels.map(({name}) => [name, unique.filter(r => r.source === name)]));
+  const queue = [0, 1, 2].flatMap(i => [...bySource.values()].map(rows => rows[i]).filter(Boolean));
+  const deadline = Date.now() + 7 * 60_000;
+  for (const release of queue) {
+    if (Date.now() >= deadline) {
+      console.warn("::warning::Label lookup budget reached; preserving verified matches");
+      break;
+    }
     if (resolved.some((item) => item.source === release.source)) continue;
     try {
       const query = encodeURIComponent(`${release.artist} ${release.title}`);
@@ -102,9 +115,12 @@ try {
   const timestampedExisting = existingReleases.map((release) => ({
     ...release, publishedAt: release.publishedAt || legacyDate,
   }));
-  const combined = [...new Map([...timestampedExisting, ...resolved].map((release) => [
+  const merged = [...new Map([...timestampedExisting, ...resolved].map((release) => [
     `${release.spotifyId}|${release.source}`, release,
-  ])).values()].slice(-40);
+  ])).values()];
+  const editorial = r => ["IGLOO", "THE QUIETUS"].includes(r.source);
+  const combined = [...merged.filter(r => !editorial(r)).slice(-60), ...merged.filter(editorial).slice(-40)];
+  if (queue.length && !resolved.length) console.warn("::warning::No new label candidates matched Spotify");
   if (!combined.length) throw new Error("Spotify produced no verified label-watchlist matches");
   await mkdir("data", { recursive: true });
   await writeFile(

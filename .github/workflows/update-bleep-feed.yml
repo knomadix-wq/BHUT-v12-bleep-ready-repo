@@ -133,13 +133,38 @@ jobs:
             esac
           done
 
+      - name: Audit feed freshness and source failures after publication
+        if: always() && !cancelled()
+        env:
+          OUTCOMES: ${{ toJSON(steps) }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const steps = JSON.parse(process.env.OUTCOMES);
+          for (const [id, file, days] of [
+            ['aoty','aoty-electronic',14], ['bleep','bleep-weekly',10],
+            ['boomkat','boomkat-weekly',10], ['bandcamp','bandcamp-electronic',45],
+            ['stereogum','stereogum-aotw',14], ['twgeema','twgeema-monthly',45]
+          ]) {
+            const data = JSON.parse(fs.readFileSync('data/' + file + '.json'));
+            const age = (Date.now() - Date.parse(data.updatedAt)) / 86400000;
+            const count = data.releases?.length || 0;
+            const status = steps[id]?.outcome || 'not run';
+            const msg = file + ': ' + status + ', ' + count + ' records, last write ' + data.updatedAt;
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '\n- ' + msg + '\n');
+            if (!count || !Number.isFinite(age) || age > days || status !== 'success') {
+              console.log('::error::' + msg);
+              process.exitCode = 1;
+            }
+          }
+          NODE
+
   update-label-watchlist:
     # The label scan performs many catalogue lookups and must not hold the fast
     # feeds hostage. A timeout leaves the last good label file untouched.
     # Keep both browser jobs on the same supported image.
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -194,3 +219,4 @@ jobs:
               *) echo "::notice title=$source scraper not completed::$source outcome: ${outcome:-not run}. This does not indicate a source-site outage; check setup and cancellation steps." ;;
             esac
           done
+          test "$LABELS" = success && test "$EDITORIAL" = success
