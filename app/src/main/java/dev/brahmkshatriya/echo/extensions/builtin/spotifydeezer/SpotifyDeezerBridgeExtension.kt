@@ -85,8 +85,6 @@ class SpotifyDeezerBridgeExtension :
             "https://raw.githubusercontent.com/knomadix-wq/BHUT-v12-bleep-ready-repo/main/data/stereogum-aotw.json"
         private const val TWGEEMA_FEED_URL =
             "https://raw.githubusercontent.com/knomadix-wq/BHUT-v12-bleep-ready-repo/main/data/twgeema-monthly.json"
-        private const val AOTY_ELECTRONIC_FEED_URL =
-            "https://raw.githubusercontent.com/knomadix-wq/BHUT-v12-bleep-ready-repo/main/data/aoty-electronic.json"
         private const val AU_FRESH_FINDS_ID = "spotify:playlist:37i9dQZF1DX8pdK1PVpBQz"
         private val bleepHttp = OkHttpClient()
     }
@@ -100,7 +98,6 @@ class SpotifyDeezerBridgeExtension :
     private var cachedLabelReleases: List<BleepRelease>? = null
     private var cachedStereogumReleases: List<BleepRelease>? = null
     private var cachedTwgeemaReleases: List<BleepRelease>? = null
-    private var cachedAotyReleases: List<BleepRelease>? = null
     private val ntsFeedMutex = Mutex()
     private var cachedNtsEpisodes: List<Track>? = null
     private var cachedNtsAtMs = 0L
@@ -301,10 +298,7 @@ class SpotifyDeezerBridgeExtension :
             .onFailure { println("NAGA Twgeema feed: ${it.message}; retaining other curated sources") }
             .getOrNull().orEmpty()
             .ifEmpty { fallbackTwgeemaReleases() }
-        val aoty = runCatching { withTimeoutOrNull(5_000) { fetchAotyReleases() } }
-            .onFailure { println("NAGA Album of the Year feed: ${it.message}; retaining other curated sources") }
-            .getOrNull().orEmpty()
-        val releases = (bleep + boomkat + bandcamp + labels + stereogum + twgeema + aoty)
+        val releases = (bleep + boomkat + bandcamp + labels + stereogum + twgeema)
             .mapIndexed { index, release -> release.copy(editorialOrder = index) }
             .fold(linkedMapOf<String, BleepRelease>()) { merged, release ->
             val key = release.spotifyId.ifBlank { norm(release.artist) + "|" + norm(release.title) }
@@ -345,7 +339,7 @@ class SpotifyDeezerBridgeExtension :
             id = "bhut-curated-weekly",
             title = "CURATED • $CURRENT_BUILD_LABEL",
             list = albums,
-            subtitle = "Bleep · Boomkat · Bandcamp Daily · Stereogum AOTW · Twgeema · Album of the Year · independent experimental labels",
+            subtitle = "Bleep · Boomkat · Bandcamp Daily · Stereogum AOTW · Twgeema · independent experimental labels",
         )
     }
 
@@ -526,34 +520,6 @@ class SpotifyDeezerBridgeExtension :
             }
         }.distinctBy { it.spotifyId }.take(10)
         cachedTwgeemaReleases = releases
-        releases
-    }
-
-    private suspend fun fetchAotyReleases(): List<BleepRelease> = bleepFeedMutex.withLock {
-        cachedAotyReleases?.let { return@withLock it }
-        val json = bleepHttp.newCall(
-            Request.Builder().url(AOTY_ELECTRONIC_FEED_URL).header("User-Agent", "NAGA/54").build()
-        ).await().use { response ->
-            if (!response.isSuccessful) error("Album of the Year feed HTTP ${response.code}")
-            response.body.string()
-        }
-        val root = JSONObject(json)
-        val feedDate = root.optString("updatedAt")
-        val items = root.optJSONArray("releases")
-        val releases = buildList {
-            if (items == null) return@buildList
-            for (i in 0 until items.length()) {
-                val item = items.optJSONObject(i) ?: continue
-                val artist = item.optString("artist").trim()
-                val title = item.optString("title").trim()
-                val spotifyId = item.optString("spotifyId").trim()
-                val cover = item.optString("cover").trim().takeIf(String::isNotBlank)
-                if (artist.isNotBlank() && title.isNotBlank() && spotifyId.isNotBlank()) {
-                    add(BleepRelease(artist, title, spotifyId, cover, setOf("ALBUM OF THE YEAR"), item.optString("publishedAt", feedDate)))
-                }
-            }
-        }.distinctBy { it.spotifyId }.take(60)
-        cachedAotyReleases = releases
         releases
     }
 
