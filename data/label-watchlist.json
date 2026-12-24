@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T21:57:22.698Z",
+  "updatedAt": "2026-12-24T23:20:02.122Z",
   "activatedAt": "2026-08-22T00:00:00.000Z",
   "sources": [
     {
@@ -369,6 +369,16 @@
       "spotifyId": "79ZPHAoOGGTa1I5RpRHwvV",
       "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e020398412930052c9f9a80343a",
       "discoveredAt": "2026-12-20T21:56:33.215Z"
+    },
+    {
+      "artist": "V/A",
+      "title": "Breathe",
+      "source": "IGLOO",
+      "url": "https://igloomag.com/reviews/breathe-kahvi-collective",
+      "publishedAt": "2026-12-24T00:16:42.000Z",
+      "spotifyId": "2kORH1IFWYSLFXsZhSkdei",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02fd1ef9f9f092c7c59290023a",
+      "discoveredAt": "2026-12-24T23:19:14.036Z"
     }
   ]
 }
