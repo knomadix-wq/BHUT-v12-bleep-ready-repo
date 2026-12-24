@@ -1,4 +1,4 @@
-name: Check RA album review availability
+name: Validate Feeder RA review metadata
 on:
   push:
     branches: [test/ra-reviews]
@@ -6,31 +6,28 @@ permissions: {}
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 2
     steps:
-      - run: |
-          npm install --no-save playwright@1.55.0
-          npx playwright install chromium
-      - name: Check public album review links
+      - name: Read public review preview only
         run: |
-          node <<'NODE'
-          const {chromium} = require('playwright');
-          (async () => {
-            const browser = await chromium.launch();
-            try {
-              const page = await browser.newPage();
-              const response = await page.goto('https://ra.co/reviews/albums', {waitUntil:'domcontentloaded'});
-              const status = response.status();
-              const selector = 'a[href*="/reviews/"]';
-              if (response.ok()) await page.waitForFunction(() =>
-                [...document.links].some(a => /^\/reviews\/\d+$/.test(a.pathname)), null, {timeout:15000}).catch(()=>{});
-              const rows = await page.locator(selector).evaluateAll(links => links
-                .filter(a => /^\/reviews\/\d+$/.test(a.pathname) && a.textContent.includes(' - '))
-                .map(a => a.pathname));
-              const count = new Set(rows).size;
-              const blocked = /cloudflare|attention required|just a moment/i.test(await page.title());
-              console.log('::warning::RA albums HTTP ' + status + ', named reviews: ' + count + ', challenge title: ' + blocked);
-              if (!response.ok() || !count) process.exitCode = 1;
-            } finally { await browser.close(); }
-          })();
-          NODE
+          python3 - <<'PY'
+          import re, html, urllib.request, datetime
+          url = 'https://feeder.co/discover/22560a6672/ra-co-reviews'
+          with urllib.request.urlopen(url, timeout=25) as response:
+              page = response.read(2000000).decode()
+          rows = {}
+          for block in page.split('<h3>')[1:]:
+              link = re.search(r'href="https://ra.co/reviews/(\d+)"[^>]*>([^<]+)</a>', block)
+              stamp = re.search(r'<time datetime="([^"]+)"', block)
+              if not link or not stamp: continue
+              artist, sep, title = html.unescape(link[2]).partition(' - ')
+              if not artist.strip() or not title.strip(): continue
+              date = datetime.date.fromisoformat(stamp[1][:10])
+              rows[link[1]] = (date, artist, title, 'ra recommends' in block.lower())
+          if not rows: raise SystemExit('No dated reviews')
+          dates = sorted(r[0] for r in rows.values())
+          today = datetime.datetime.now(datetime.timezone.utc).date()
+          recent = sum(0 <= (today-d).days < 30 for d in dates)
+          labels = sum(r[3] for r in rows.values())
+          print(f'::notice::Dated reviews: {len(rows)}, newest: {dates[-1]}, last 30 days: {recent}, RA Recommends markers: {labels}, sample ID: {max(rows,key=rows.get)}')
+          PY
