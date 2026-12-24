@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T23:41:44.109Z",
+  "updatedAt": "2026-12-24T23:13:21.651Z",
   "source": "https://boomkat.com/weekly-roundup/2026-12-12",
   "releases": [
     {
@@ -8,14 +8,6 @@
       "section": "Records of the Week",
       "spotifyId": "5ma4Jeo1KwJXQpBOKkq2PF",
       "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02597d7b30ff181322e102dee3",
-      "publishedAt": "2026-12-12T12:00:00.000Z"
-    },
-    {
-      "artist": "soccer Committee and Fergus Jones",
-      "title": "belongs",
-      "section": "Records of the Week",
-      "spotifyId": "3NSTGi8Sv3KqixiU7lKrbx",
-      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02bca4fcb3cb5cbf11759dc701",
       "publishedAt": "2026-12-12T12:00:00.000Z"
     },
     {
@@ -31,7 +23,7 @@
       "title": "Originals: Volume 1",
       "section": "Records of the Week",
       "spotifyId": "2qTdtkm743UiFIIQKbJdii",
-      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e027876aed858c5c471e1e0785d",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e027876aed858c5c471e1e0785d",
       "publishedAt": "2026-12-12T12:00:00.000Z"
     },
     {
@@ -47,7 +39,7 @@
       "title": "Quiet Forest (30th Anniversary Reissue)",
       "section": "Records of the Week",
       "spotifyId": "5OpHyVdmQEY9n7vGlUTYUX",
-      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02b9d0d885187cf705bdf6ebe9",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02b9d0d885187cf705bdf6ebe9",
       "publishedAt": "2026-12-12T12:00:00.000Z"
     }
   ]
