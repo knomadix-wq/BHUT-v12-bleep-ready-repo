@@ -1,3 +1,4 @@
+import { previousSource, weekly } from "./weekly.mjs";
 import { chromium } from "playwright";
 import { mkdir, writeFile } from "node:fs/promises";
 import { boomkatWeeklyUrl, parseBoomkatMarkdown, publicationTimestamp } from "./curated-utils.mjs";
@@ -20,7 +21,7 @@ async function spotifyArtwork(spotifyId, expectedTitle) {
 }
 
 const browser = await chromium.launch({ headless: true });
-try {
+async function refresh() {
   const context = await browser.newContext({
     locale: "en-GB",
     timezoneId: "Europe/London",
@@ -28,24 +29,13 @@ try {
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
       "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
   });
-  const page = await context.newPage();
-  let source;
-  let editionDate;
-  let releases = [];
-  for (let weeksAgo = 0; weeksAgo <= 3; weeksAgo += 1) {
-    const candidate = boomkatWeeklyUrl(new Date(), weeksAgo);
-    const response = await fetch(`https://r.jina.ai/http://${candidate}`, { headers: { Accept: "text/plain" } });
-    const markdown = response.ok ? await response.text() : "";
-    const parsed = parseBoomkatMarkdown(markdown);
-    if (parsed.length) {
-      source = candidate;
-      editionDate = new Date(`${candidate.slice(-10)}T12:00:00Z`);
-      releases = parsed;
-      break;
-    }
-    console.warn(`Boomkat roundup was unavailable at ${candidate}`);
-  }
-  if (!source) throw new Error("Current and previous Boomkat roundups were unavailable");
+  const result = await weekly({
+    page: await context.newPage(), url: boomkatWeeklyUrl, parse: parseBoomkatMarkdown,
+    previous: await previousSource("data/boomkat-weekly.json")
+  });
+  if (!result) return;
+  const { source, releases } = result;
+  const editionDate = new Date(source.slice(-10) + "T12:00:00Z");
   const publishedAt = publicationTimestamp(editionDate);
   const unique = [...new Map(
     releases.map((item) => [`${normalise(item.artist)}|${normalise(item.title)}`, item]),
@@ -79,6 +69,10 @@ try {
     "data/boomkat-weekly.json",
     `${JSON.stringify({ updatedAt: new Date().toISOString(), source, releases: resolved }, null, 2)}\n`,
   );
+}
+
+try {
+  await refresh();
 } finally {
   await browser.close();
 }

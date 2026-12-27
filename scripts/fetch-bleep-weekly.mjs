@@ -1,9 +1,8 @@
+import { previousSource, weekly } from "./weekly.mjs";
 import { chromium } from "playwright";
 import { mkdir, writeFile } from "node:fs/promises";
 import { bleepFridayUrl, latestFriday, parseBleepMarkdown, publicationTimestamp } from "./curated-utils.mjs";
 
-let roundupFriday;
-let source;
 const verifiedSpotifyAlbums = new Map([
   ["topdown dialectic|false lp a", "1R570SkqASVYyKJJQAzV5v"],
 ]);
@@ -26,7 +25,7 @@ async function spotifyArtwork(spotifyId, expectedTitle) {
 }
 const browser = await chromium.launch({ headless: true });
 
-try {
+async function refresh() {
   const context = await browser.newContext({
     locale: "en-GB",
     timezoneId: "Europe/London",
@@ -34,26 +33,14 @@ try {
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
       "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
   });
-  const page = await context.newPage();
-  let releases = [];
-  for (let weeksAgo = 0; weeksAgo <= 3 && !releases.length; weeksAgo += 1) {
-    const candidateDate = latestFriday();
-    candidateDate.setDate(candidateDate.getDate() - (weeksAgo * 7));
-    const candidate = bleepFridayUrl(new Date(), weeksAgo);
-    const proxy = `https://r.jina.ai/http://${candidate}`;
-    const response = await fetch(proxy, { headers: { Accept: "text/plain" } });
-    const markdown = response.ok ? await response.text() : "";
-    if (/404|page not found/i.test(markdown.slice(0, 300)) || !/Release of the Week|Featured Releases|Featured Albums/i.test(markdown)) {
-      console.warn(`Bleep roundup was unavailable at ${candidate}`);
-      continue;
-    }
-    releases = parseBleepMarkdown(markdown);
-    if (releases.length) {
-      source = candidate;
-      roundupFriday = candidateDate;
-    }
-  }
-  if (!source) throw new Error("No Bleep roundup was published in the last four Fridays");
+  const result = await weekly({
+    page: await context.newPage(), url: bleepFridayUrl, parse: parseBleepMarkdown,
+    previous: await previousSource("data/bleep-weekly.json")
+  });
+  if (!result) return;
+  const { source, releases } = result;
+  const roundupFriday = latestFriday(result.now);
+  roundupFriday.setDate(roundupFriday.getDate() - result.week * 7);
 
   const unique = [...new Map(
     releases.map((item) => [`${item.artist.toLowerCase()}|${item.title.toLowerCase()}`, item]),
@@ -106,6 +93,10 @@ try {
     `${JSON.stringify({ updatedAt: new Date().toISOString(), source, releases: resolved }, null, 2)}\n`,
   );
   console.log(`Saved ${resolved.length} verified Bleep releases`);
+}
+
+try {
+  await refresh();
 } finally {
   await browser.close();
 }
