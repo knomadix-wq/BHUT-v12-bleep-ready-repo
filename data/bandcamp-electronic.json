@@ -1,7 +1,70 @@
 {
-  "updatedAt": "2026-12-27T22:37:45.851Z",
-  "source": "https://daily.bandcamp.com/best-electronic/the-best-electronic-music-on-bandcamp-november-2026",
+  "source": "https://daily.bandcamp.com/best-of-2026/the-best-electronic-music-of-2026",
   "releases": [
+    {
+      "artist": "HVL",
+      "title": "Formation",
+      "publishedAt": "2026-12-18T14:28:12.000Z",
+      "url": "https://daily.bandcamp.com/best-of-2026/the-best-electronic-music-of-2026",
+      "spotifyId": "70S5dpPzjDZJ6WzftyGjL4",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02b26169b6c04dba0024ffd5ba"
+    },
+    {
+      "artist": "Nochi",
+      "title": "Sinergia",
+      "publishedAt": "2026-12-18T14:28:12.000Z",
+      "url": "https://daily.bandcamp.com/best-of-2026/the-best-electronic-music-of-2026",
+      "spotifyId": "2OTK6RDgii5qi3z6JtHs46",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029a8e80369b47af32376bc916"
+    },
+    {
+      "artist": "Carmen Villain",
+      "title": "Memoria",
+      "publishedAt": "2026-12-18T14:28:12.000Z",
+      "url": "https://daily.bandcamp.com/best-of-2026/the-best-electronic-music-of-2026",
+      "spotifyId": "3ft2ciSLYU5tmxZGDVuBv3",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e026f744a6d325a6d35dfe8fd28"
+    },
+    {
+      "artist": "Space Afrika",
+      "title": "Quiet Storm",
+      "publishedAt": "2026-12-18T14:28:12.000Z",
+      "url": "https://daily.bandcamp.com/best-of-2026/the-best-electronic-music-of-2026",
+      "spotifyId": "0Mo9RknPGyKOfXR6zUNMYB",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02743f273dc40c1b7a5fcd30f8"
+    },
+    {
+      "artist": "ReKab",
+      "title": "Analogue Isolation",
+      "publishedAt": "2026-12-18T14:28:12.000Z",
+      "url": "https://daily.bandcamp.com/best-of-2026/the-best-electronic-music-of-2026",
+      "spotifyId": "3HEVoj9hShTAIvJzFjYzWV",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e025a7834c52eda1c334dc847a9"
+    },
+    {
+      "artist": "GAYANCE",
+      "title": "roaming",
+      "publishedAt": "2026-12-18T14:28:12.000Z",
+      "url": "https://daily.bandcamp.com/best-of-2026/the-best-electronic-music-of-2026",
+      "spotifyId": "1DpN2Q2KYouY1hOacfaDUZ",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e028032bfec2d9e4ba6735532c8"
+    },
+    {
+      "artist": "james K",
+      "title": "Friend Remixes",
+      "publishedAt": "2026-12-18T14:28:12.000Z",
+      "url": "https://daily.bandcamp.com/best-of-2026/the-best-electronic-music-of-2026",
+      "spotifyId": "0ttON9DNtdujNQ8qcnIMMS",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0272a66f006fb6412e22ad3076"
+    },
+    {
+      "artist": "Xylitol",
+      "title": "Blumenfantasie",
+      "publishedAt": "2026-12-18T14:28:12.000Z",
+      "url": "https://daily.bandcamp.com/best-of-2026/the-best-electronic-music-of-2026",
+      "spotifyId": "10nHSPjnaJXh4SB89xVAjU",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e027ab98920927a3307f63560f7"
+    },
     {
       "artist": "Howie Lee",
       "title": "Sun, Dew, Gold Arise (Part 1)",
@@ -51,5 +114,6 @@
       "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0207b71b65f0d68ab4db0c4cd3",
       "publishedAt": "2026-11-25T13:50:42.000Z"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-28T23:58:57.059Z"
 }
