@@ -1,5 +1,8 @@
 import { chromium } from "playwright";
-import { mkdir, writeFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
+import { articleType, key, unique as dedup, save, verifyArtist } from "./discovery.mjs";
+const file = "data/bandcamp-electronic.json";
+const previous = JSON.parse(await readFile(file, "utf8"));
 
 const indexUrl = "https://daily.bandcamp.com/genres/electronic";
 const normalise = (value) => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
@@ -17,7 +20,7 @@ async function spotifyArtwork(spotifyId, expectedTitle) {
   const metadata = await response.json();
   const actual = normalise(metadata.title || "");
   const expected = normalise(expectedTitle);
-  if (!actual || (actual !== expected && !actual.includes(expected) && !expected.includes(actual))) {
+  if (!actual || actual !== expected) {
     throw new Error(`Spotify returned the wrong album: ${metadata.title || "unknown"}`);
   }
   if (!metadata.thumbnail_url) throw new Error("Spotify returned no artwork");
@@ -33,16 +36,30 @@ try {
   });
   const page = await context.newPage();
   await page.goto(indexUrl, { waitUntil: "domcontentloaded", timeout: 90_000 });
-  const articleLink = page.locator('a[href*="/best-electronic/"]')
-    .filter({ hasText: /The Best Electronic Music on Bandcamp/i }).first();
-  await articleLink.waitFor({ state: "attached", timeout: 30_000 });
-  const href = await articleLink.getAttribute("href");
-  if (!href) throw new Error("Bandcamp Daily supplied no current electronic article");
-  const source = new URL(href, indexUrl).href;
-  await page.goto(source, { waitUntil: "domcontentloaded", timeout: 90_000 });
-  const publishedAt = await page.locator('meta[property="article:published_time"], time[datetime]')
-    .first().evaluate((node) => node.getAttribute("content") || node.getAttribute("datetime"))
-    .catch(() => null) || new Date().toISOString();
+  const links = await page.locator('a[href]').evaluateAll(nodes => nodes.map(n => n.href));
+  const articles = new Map();
+  for (const href of links) {
+    const url = new URL(href, indexUrl);
+    const type = articleType(url.pathname);
+    if (!type || url.origin !== new URL(indexUrl).origin) continue;
+    const list = articles.get(type) || new Set();
+    if (list.size < (type === 'daily' ? 4 : 1)) list.add(url.origin + url.pathname);
+    articles.set(type, list);
+  }
+  const all = [];
+  for (const source of [...articles.values()].flatMap(list => [...list])) {
+    try {
+      const res = await page.goto(source, {waitUntil:'domcontentloaded',timeout:15000});
+      if (!res.ok()) throw new Error('HTTP '+res.status());
+      const date = Date.parse(await page.locator('meta[property="article:published_time"]').first().getAttribute('content',{timeout:3000}));
+      if (!Number.isFinite(date) || date > Date.now() || Date.now()-date > 45*86400000) continue;
+      const publishedAt = new Date(date).toISOString();
+      if (articleType(new URL(source).pathname) === 'daily') {
+        const headline = await page.locator('meta[property="og:title"]').first().getAttribute('content',{timeout:3000});
+        const match = headline?.match(/^(.+?),\s*[“"](.+)[”"]$/);
+        if (match) all.push({artist:match[1],title:match[2],publishedAt,url:source});
+        continue;
+      }
 
   const picks = await page.locator("h3").evaluateAll((headings) => headings.map((heading) => {
     const link = heading.querySelector('a[href*="bandcamp.com"]');
@@ -57,14 +74,22 @@ try {
     return artist && title ? { artist, title } : null;
   }).filter(Boolean));
 
-  const unique = [...new Map(picks.map((pick) => [
-    `${normalise(pick.artist)}|${normalise(pick.title)}`, pick,
-  ])).values()].slice(0, 12);
-  if (!unique.length) throw new Error("Bandcamp Daily produced no electronic picks");
+      all.push(...picks.map(p => ({...p,publishedAt,url:source})));
+    } catch (error) { console.warn(source, error.message.split('\n')[0]); }
+  }
+  if (!all.length) throw new Error("No dated Bandcamp electronic picks within 45 days");
+  const known = new Set(previous.releases.map(key));
+  const unseen = [...new Map(all.sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt))
+    .map(r=>[key(r),r])).values()].filter(r=>!known.has(key(r)));
+  const offset = Math.floor(Date.now()/86400000)*4 % (unseen.length || 1);
+  const unique = [...unseen.slice(0,4), ...unseen.slice(4+offset), ...unseen.slice(4,4+offset)].slice(0,12);
+  console.log('Bandcamp articles:',articles.size,'formats;',all.length,'picks;',unique.length,'to verify');
 
   const spotifyPage = await context.newPage();
   const resolved = [];
+  const deadline = Date.now()+5*60000;
   for (const pick of unique) {
+    if (Date.now() >= deadline) { console.warn("::warning::Bandcamp lookup budget reached"); break; }
     try {
       const key = `${normalise(pick.artist)}|${normalise(pick.title)}`;
       let spotifyId = verifiedSpotifyAlbums.get(key);
@@ -81,7 +106,8 @@ try {
         for (const candidateId of spotifyIds) {
           try {
             const cover = await spotifyArtwork(candidateId, pick.title);
-            resolved.push({ ...pick, spotifyId: candidateId, cover, publishedAt: new Date(publishedAt).toISOString() });
+            await verifyArtist(candidateId, pick.artist);
+            resolved.push({ ...pick, spotifyId: candidateId, cover });
             spotifyId = candidateId;
             break;
           } catch {
@@ -92,17 +118,16 @@ try {
       }
       if (!spotifyId) throw new Error("Spotify returned no album ID");
       const cover = await spotifyArtwork(spotifyId, pick.title);
-      resolved.push({ ...pick, spotifyId, cover, publishedAt: new Date(publishedAt).toISOString() });
+      resolved.push({ ...pick, spotifyId, cover });
     } catch (error) {
       console.warn(`Skipped ${pick.artist} — ${pick.title}: ${error.message}`);
     }
   }
-  if (!resolved.length) throw new Error("Spotify produced no verified Bandcamp Daily matches");
-  await mkdir("data", { recursive: true });
-  await writeFile(
-    "data/bandcamp-electronic.json",
-    `${JSON.stringify({ updatedAt: new Date().toISOString(), source, releases: resolved }, null, 2)}\n`,
-  );
+  if (unique.length && !resolved.length) console.warn("::warning::No new Bandcamp matches");
+  const releases = dedup([...previous.releases,...resolved])
+    .sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)).slice(0,30);
+  if (!releases.length) throw new Error("No verified Bandcamp albums");
+  await save(file, { source: releases[0].url || previous.source, releases });
 } finally {
   await browser.close();
 }

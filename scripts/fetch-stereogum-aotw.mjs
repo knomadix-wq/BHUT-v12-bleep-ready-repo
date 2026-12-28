@@ -63,7 +63,7 @@ try {
   if (!headline || !publishedAt) throw new Error("Stereogum article metadata was incomplete");
 
   const canonicalUrl = articleUrl;
-  const match = await spotifyAlbum(context, headline).catch((error) => {
+  const match = previous.some(r => r.url === canonicalUrl) ? null : await spotifyAlbum(context, headline).catch((error) => {
     console.warn(`Stereogum's latest pick is not yet playable on Spotify: ${error.message}`);
     return null;
   });

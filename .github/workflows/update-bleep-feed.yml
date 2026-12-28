@@ -8,6 +8,9 @@ on:
       - ".github/workflows/update-bleep-feed.yml"
       - "scripts/fetch-bleep-weekly.mjs"
       - "scripts/weekly.mjs"
+      - "scripts/discovery.mjs"
+      - "scripts/discovery.test.mjs"
+      - "scripts/audit-discovery.mjs"
       - "scripts/weekly.test.mjs"
       - "scripts/fetch-boomkat-weekly.mjs"
       - "scripts/fetch-bandcamp-electronic.mjs"
@@ -23,11 +26,11 @@ on:
     # Stereogum Album of the Week normally publishes on Tuesday.
     - cron: "17 18 * * 2"
     # Reveal the current Twgeema chart at two Spotify-matched albums per day.
-    - cron: "37 18 * * *"
+    - cron: "37 6,18 * * *"
 
 concurrency:
   group: curated-feed-update
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -46,7 +49,7 @@ jobs:
         run: |
           npm install --no-save playwright@1.55.0
           npx playwright install --with-deps chromium
-      - run: node --test scripts/weekly.test.mjs
+      - run: node --test scripts/weekly.test.mjs scripts/curated-utils.test.mjs scripts/discovery.test.mjs
       - name: Fetch Bleep roundup
         id: bleep
         run: node scripts/fetch-bleep-weekly.mjs
@@ -214,3 +217,16 @@ jobs:
             esac
           done
           test "$LABELS" = success && test "$EDITORIAL" = success
+
+  discovery-audit:
+    needs: [update-fast-feeds, update-label-watchlist]
+    if: always() && !cancelled()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: node scripts/audit-discovery.mjs

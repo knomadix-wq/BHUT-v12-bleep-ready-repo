@@ -20,7 +20,7 @@ test("empty reader and browser timeout recover on retry", async () => {
   assert.deepEqual(calls, Array(2).fill("https://r.jina.ai/https://example.org/0"));
   assert.equal(result.releases[0].artist, "Artist");
 });
-test("use browser title attributes after reader failure", async () => {
+test("use browser title attributes without needing reader", async () => {
   const result = await weekly({...opts, parse: parseBoomkatMarkdown,
     fetcher: async () => new Response("", {status:503}),
     page: { goto: async () => ({ status: () => 200, ok: () => true }),

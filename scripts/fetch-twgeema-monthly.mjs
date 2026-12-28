@@ -1,5 +1,6 @@
 import { chromium } from "playwright";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
+import {save, unique, verifyArtist, key} from "./discovery.mjs";
 
 const source = "https://www.twgeema.com/";
 const normalise = (value) => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
@@ -19,7 +20,9 @@ async function spotifyMatch(page, release) {
     if (!response.ok) continue;
     const metadata = await response.json();
     const actualTitle = normalise(metadata.title || "");
-    if (actualTitle && (actualTitle === expectedTitle || actualTitle.includes(expectedTitle) || expectedTitle.includes(actualTitle))) {
+    if (actualTitle === expectedTitle && metadata.thumbnail_url) {
+      try { await verifyArtist(spotifyId,release.artist); }
+      catch { continue; }
       return { ...release, spotifyId, cover: metadata.thumbnail_url };
     }
   }
@@ -53,8 +56,9 @@ try {
   if (!candidates.length) throw new Error("Twgeema top ten was empty");
 
   const spotify = await context.newPage();
-  const resolved = [];
+  const resolved = oldFeed.period === period ? [...oldFeed.releases] : [];
   for (const candidate of candidates) {
+    if (resolved.some(r=>key(r)===key(candidate))) continue;
     try { resolved.push(await spotifyMatch(spotify, candidate)); }
     catch (error) { console.warn(`Skipped #${candidate.rank} ${candidate.artist} — ${candidate.title}: ${error.message}`); }
   }
@@ -62,13 +66,11 @@ try {
 
   const activatedAt = oldFeed.period === period && oldFeed.activatedAt ? oldFeed.activatedAt : new Date().toISOString();
   const days = Math.max(0, Math.floor((Date.now() - Date.parse(activatedAt)) / 86_400_000));
-  const releases = resolved.slice(0, Math.min(10, (days + 1) * 2)).map((release) => ({
-    ...release,
-    source: `TWGEEMA #${release.rank}`,
-    publishedAt: new Date(Date.parse(activatedAt) + Math.floor((release.rank - 1) / 2) * 86_400_000).toISOString(),
+  const releases = unique(resolved.sort((a,b)=>a.rank-b.rank)).slice(0, Math.min(10,(days+1)*2)).map((release,i)=>({
+    ...release, source: `TWGEEMA #${release.rank}`,
+    publishedAt: release.publishedAt || new Date(Date.parse(activatedAt)+Math.floor(i/2)*86400000).toISOString()
   }));
-  await mkdir("data", { recursive: true });
-  await writeFile("data/twgeema-monthly.json", `${JSON.stringify({ updatedAt: new Date().toISOString(), activatedAt, period, source, releases }, null, 2)}\n`);
+  await save("data/twgeema-monthly.json",{activatedAt,period,source,releases});
 } finally {
   await browser.close();
 }

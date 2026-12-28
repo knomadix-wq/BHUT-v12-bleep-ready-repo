@@ -14,13 +14,15 @@ export async function previousSource(file) {
 
 export async function weekly({ page, url, parse, previous, fetcher = fetch, pause = wait }) {
   const now = new Date();
+  let readerAvailable = true;
   for (let week = 0; week < 4; week++) {
     const source = url(now, week);
     if (source === previous) {
       console.warn("::warning::No newer roundup verified; keeping " + previous);
       return null;
     }
-    for (const method of ["reader", "browser", "retry"]) {
+    for (const method of ["browser", "reader", "retry"]) {
+      if (method !== "browser" && !readerAvailable) continue;
       let status;
       try {
         let body;
@@ -28,6 +30,7 @@ export async function weekly({ page, url, parse, previous, fetcher = fetch, paus
           const response = await page.goto(source, { waitUntil: "domcontentloaded", timeout: 15000 });
           status = response.status();
           if (!response.ok()) throw new Error("direct page unavailable");
+          if (status === 202) await page.waitForLoadState("load", {timeout:5000});
           body = await page.evaluate(() => [
             document.body.innerText,
             ...Array.from(document.querySelectorAll('a[title^="View "]'), a => JSON.stringify(a.title))
@@ -38,6 +41,7 @@ export async function weekly({ page, url, parse, previous, fetcher = fetch, paus
             headers: { Accept: "text/plain" }, signal: AbortSignal.timeout(25000)
           });
           status = response.status;
+          if ([401,403,429].includes(status)) readerAvailable = false;
           if (!response.ok) throw new Error("reader unavailable");
           body = await response.text();
         }
