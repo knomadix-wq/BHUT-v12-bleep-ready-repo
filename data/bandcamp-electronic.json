@@ -66,6 +66,30 @@
       "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e027ab98920927a3307f63560f7"
     },
     {
+      "artist": "8110118",
+      "title": "Jiwa Krungu",
+      "publishedAt": "2026-12-18T14:28:12.000Z",
+      "url": "https://daily.bandcamp.com/best-of-2026/the-best-electronic-music-of-2026",
+      "spotifyId": "594hovlIyMYpfr2uqpWIFz",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e027d1b04f268e6f718a3b10b4e"
+    },
+    {
+      "artist": "Justice",
+      "title": "Grand Theft Auto VI: Original Score",
+      "publishedAt": "2026-12-11T13:34:17.000Z",
+      "url": "https://daily.bandcamp.com/album-of-the-day/justice-grand-theft-auto-vi-original-score-review",
+      "spotifyId": "4Snp23EanbkhgtzUbrS0qF",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02f5c39659ecbfe9caadcd00b5"
+    },
+    {
+      "artist": "Scotch Rolex",
+      "title": "崩れた記録 Kuzureta Kiroku",
+      "publishedAt": "2026-12-08T14:47:16.000Z",
+      "url": "https://daily.bandcamp.com/album-of-the-day/scotch-rolex-kuzureta-kiroku-review",
+      "spotifyId": "7Da5XVjH4fh2jH2rwzQYtW",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0250339ad88cbaf24c39d9c15d"
+    },
+    {
       "artist": "Howie Lee",
       "title": "Sun, Dew, Gold Arise (Part 1)",
       "spotifyId": "7hgrEAryzbb7BjbPkLP1wF",
@@ -115,5 +139,5 @@
       "publishedAt": "2026-11-25T13:50:42.000Z"
     }
   ],
-  "updatedAt": "2026-12-28T23:58:57.059Z"
+  "updatedAt": "2026-12-29T15:24:44.741Z"
 }
