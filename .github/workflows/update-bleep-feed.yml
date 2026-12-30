@@ -176,7 +176,7 @@ jobs:
         timeout-minutes: 15
         run: node scripts/fetch-label-watchlist.mjs
         continue-on-error: true
-      - name: Fetch Igloo and Quietus reviews
+      - name: Fetch Igloo, Quietus and Far Out reviews
         id: editorial
         if: always() && !cancelled()
         timeout-minutes: 10
@@ -206,7 +206,7 @@ jobs:
             echo "| Source | Result |"
             echo "| --- | --- |"
             echo "| Label watchlist | $LABELS |"
-            echo "| Igloo / Quietus | $EDITORIAL |"
+            echo "| Igloo / Quietus / Far Out | $EDITORIAL |"
           } >> "$GITHUB_STEP_SUMMARY"
           for source in LABELS EDITORIAL; do
             outcome="${!source}"

@@ -33,6 +33,13 @@ export function albumMetadata(html) {
   }
 }
 
+export function farOutAlbum({categories, headline}) {
+  const genre = /^(?:electronic(?: music)?|electronica|experimental(?: music| jazz)?|ambient(?: music)?|drone|techno|idm|avant[- ]garde|minimalism|sound art|underground dance(?: music)?)$/i;
+  if (!categories.includes("Album Reviews") || !categories.some(tag => genre.test(tag.trim()))) return null;
+  // Preserve apostrophes inside titles, but ignore review subtitles.
+  return headline.match(/^(.+?)\s+[–—-]\s+[‘“'"](.+?)[’”'"]\s+album review\b/i);
+}
+
 export function articleType(path) {
   if (/^\/best-electronic\//.test(path)) return 'monthly';
   if (/^\/best-of-\d{4}\/the-best-electronic-music-of-\d{4}\/?$/.test(path)) return 'annual';

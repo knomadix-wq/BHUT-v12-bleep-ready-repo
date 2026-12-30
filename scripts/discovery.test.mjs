@@ -1,3 +1,10 @@
+import {farOutAlbum} from './discovery.mjs';
+test('Far Out requires genre and album review, not just a dance headline',()=>{
+  const row = {categories:['Album Reviews','Electronic'],headline:'Serokolo 7 – ‘Maramfa Musick Pro’ album review: Dance music'};
+  assert.deepEqual(farOutAlbum(row).slice(1),['Serokolo 7','Maramfa Musick Pro']);
+  assert.equal(farOutAlbum({...row,categories:['Album Reviews','Soft Rock']}),null);
+  assert.equal(farOutAlbum({...row,headline:'Artist – ‘Song’ single review'}),null);
+});
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {articleType, albumMetadata, matchesArtist, unique} from './discovery.mjs';

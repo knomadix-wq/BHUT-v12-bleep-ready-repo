@@ -132,7 +132,7 @@ try {
     ...release, publishedAt: release.publishedAt || legacyDate,
   }));
   const merged = dedup([...timestampedExisting,...resolved]);
-  const editorial = r => ["IGLOO", "THE QUIETUS"].includes(r.source);
+  const editorial = r => ["IGLOO", "THE QUIETUS", "FAR OUT"].includes(r.source);
   const combined = [...merged.filter(r => !editorial(r)).slice(-60), ...merged.filter(editorial).slice(-40)];
   if (unique.length && !resolved.length) console.warn("::warning::No new label candidates matched Spotify");
   if (!combined.length) throw new Error("No verified label-watchlist matches");

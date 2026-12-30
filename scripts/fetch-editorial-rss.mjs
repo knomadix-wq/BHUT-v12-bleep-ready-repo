@@ -1,9 +1,11 @@
 import { chromium } from 'playwright';
+import { farOutAlbum, matchesArtist } from './discovery.mjs';
 import { readFile, writeFile, rename, readdir } from 'node:fs/promises';
 
 const feeds = [
   ['IGLOO', 'https://igloomag.com/feed'],
   ['THE QUIETUS', 'https://thequietus.com/feed/'],
+  ['FAR OUT', 'https://faroutmagazine.co.uk/articles/music/new-music/album-reviews/feed/'],
 ];
 const output = 'data/label-watchlist.json';
 const existing = JSON.parse(await readFile(output, 'utf8'));
@@ -46,19 +48,21 @@ try {
       if (!rows.length) throw new Error('Empty RSS');
       healthy++;
       for (const row of rows) {
-        if (!row.categories.includes('Reviews')) continue;
+        if (source !== 'FAR OUT' && !row.categories.includes('Reviews')) continue;
         const date = Date.parse(row.date);
         if (!Number.isFinite(date) || Date.now() - date > 30 * 86400000 || date > Date.now()) continue;
-        const match = source === 'IGLOO' ? row.headline.match(/^(.+?) :: (.+?)(?: \([^)]*\))?$/) : row.headline.match(/^(.+?) [–—] (.+)$/);
+        const match = source === 'FAR OUT' ? farOutAlbum(row)
+          : source === 'IGLOO' ? row.headline.match(/^(.+?) :: (.+?)(?: \([^)]*\))?$/) : row.headline.match(/^(.+?) [–—] (.+)$/);
         if (!match) continue;
         const artist = match[1].trim(), title = match[2].trim();
         if (known.has(`${norm(artist)}|${norm(title)}`)) continue;
         candidates.push({artist, title, source, url: row.url, publishedAt: new Date(date).toISOString()});
       }
       console.log(`${source}: ${rows.length} RSS entries read`);
+      if (source === 'FAR OUT') console.log('::notice::Far Out eligible unseen albums: ' + candidates.filter(r => r.source === source).length);
     } catch (error) { console.warn(`::warning::${source}: ${error.message}`); }
   }
-  if (!healthy) throw new Error('Both editorial feeds failed; previous feed retained');
+  if (!healthy) throw new Error('All editorial feeds failed; previous feed retained');
   const page = await context.newPage();
   for (const release of candidates.sort((a,b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 16)) {
     if (!remaining) break;
@@ -71,7 +75,8 @@ try {
         if (known.has(id)) continue;
         await page.goto(`https://open.spotify.com/embed/album/${id}`, {waitUntil:'domcontentloaded', timeout:30000});
         const body = await page.locator('body').innerText();
-        if (!norm(body).includes(norm(release.artist))) continue;
+        if (release.source === 'FAR OUT' ? !matchesArtist(await page.title(), release.artist)
+          : !norm(body).includes(norm(release.artist))) continue;
         const res = await fetch(`https://open.spotify.com/oembed?url=https://open.spotify.com/album/${id}`, {signal:AbortSignal.timeout(15000)});
         if (!res.ok) continue;
         const metadata = await res.json();
@@ -88,4 +93,5 @@ try {
     await rename(output + '.tmp', output);
   }
   console.log(`Published ${added.length} editorial additions; ${remaining} daily slots remain`);
+  console.log('::notice::Far Out verified additions: ' + added.filter(r => r.source === 'FAR OUT').length);
 } finally { await browser.close(); }
